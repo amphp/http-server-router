@@ -76,7 +76,7 @@ class RouterTest extends TestCase
         $this->server->start($router, $this->errorHandler);
 
         // Test that response is redirection
-        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::createFromString("/amphp/bob/19/"));
+        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::new("/amphp/bob/19/"));
 
         $response = $router->handleRequest($request);
 
@@ -84,7 +84,7 @@ class RouterTest extends TestCase
         $this->assertEquals("/amphp/bob/19", $response->getHeader("location"));
 
         // Test that response is handled and no redirection
-        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::createFromString("/amphp/bob/19"));
+        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::new("/amphp/bob/19"));
         $response = $router->handleRequest($request);
 
         $this->assertEquals(HttpStatus::OK, $response->getStatus());
@@ -103,7 +103,7 @@ class RouterTest extends TestCase
 
         $this->server->start($router, $this->errorHandler);
 
-        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::createFromString("/github/amphp/bob"));
+        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::new("/github/amphp/bob"));
         $response = $router->handleRequest($request);
 
         $this->assertEquals(HttpStatus::OK, $response->getStatus());
@@ -135,7 +135,7 @@ class RouterTest extends TestCase
 
         $this->server->start($router, $this->errorHandler);
 
-        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::createFromString("/"));
+        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::new("/"));
         $response = $router->handleRequest($request);
 
         $this->assertEquals(HttpStatus::OK, $response->getStatus());
@@ -168,7 +168,7 @@ class RouterTest extends TestCase
 
         $this->server->start($router, $this->errorHandler);
 
-        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::createFromString("/"));
+        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::new("/"));
         $response = $router->handleRequest($request);
 
         $this->assertEquals(HttpStatus::OK, $response->getStatus());
@@ -194,15 +194,15 @@ class RouterTest extends TestCase
 
         $this->server->start($routerA, $this->errorHandler);
 
-        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::createFromString("/a/bob"));
+        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::new("/a/bob"));
         $response = $routerA->handleRequest($request);
         $this->assertEquals(HttpStatus::OK, $response->getStatus());
 
-        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::createFromString("/a/b/bob"));
+        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::new("/a/b/bob"));
         $response = $routerA->handleRequest($request);
         $this->assertEquals(HttpStatus::OK, $response->getStatus());
 
-        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::createFromString("/b/bob"));
+        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::new("/b/bob"));
         $response = $routerA->handleRequest($request);
         $this->assertEquals(HttpStatus::NOT_FOUND, $response->getStatus());
     }
@@ -220,7 +220,7 @@ class RouterTest extends TestCase
 
         $uri = "/fo+" . \rawurlencode("ö");
 
-        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::createFromString($uri));
+        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::new($uri));
         $response = $router->handleRequest($request);
         $this->assertEquals(HttpStatus::OK, $response->getStatus());
     }
@@ -241,7 +241,7 @@ class RouterTest extends TestCase
 
         $this->server->start($router, $this->errorHandler);
 
-        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::createFromString("/bar"));
+        $request = new Request($this->createMock(Client::class), "GET", Uri\Http::new("/bar"));
         $response = $router->handleRequest($request);
         $this->assertEquals(HttpStatus::NO_CONTENT, $response->getStatus());
     }
@@ -258,7 +258,7 @@ class RouterTest extends TestCase
 
         $this->server->start($router, $this->errorHandler);
 
-        $request = new Request($this->createMock(Client::class), "POST", Uri\Http::createFromString("/foo/bar"));
+        $request = new Request($this->createMock(Client::class), "POST", Uri\Http::new("/foo/bar"));
         $response = $router->handleRequest($request);
         $this->assertEquals(HttpStatus::METHOD_NOT_ALLOWED, $response->getStatus());
         $this->assertSame('GET, DELETE', $response->getHeader('allow'));
